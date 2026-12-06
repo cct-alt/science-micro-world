@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>宏觀與微觀粒子探索館｜中三科學</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="app-shell">
+        <!-- 頂部導覽列 -->
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-badge">中三科學</span>
+                <div>
+                    <h1>宏觀與微觀粒子探索館</h1>
+                    <p class="subtitle">點擊常見物質，放大探索微觀粒子組成與排列</p>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+                <button id="btnGallery" class="nav-btn active" type="button">物質陳列室</button>
+                <button id="btnQuiz" class="nav-btn quiz-btn" type="button">考考你挑戰</button>
+            </div>
+        </header>
+
+        <!-- 主畫面：宏觀物質卡片 -->
+        <main id="galleryView" class="view active">
+            <div class="filter-bar" role="tablist" aria-label="物質分類篩選">
+                <button class="filter-chip active" data-filter="all" type="button">全部 (12)</button>
+                <button class="filter-chip" data-filter="element" type="button">元素</button>
+                <button class="filter-chip" data-filter="compound" type="button">化合物</button>
+                <button class="filter-chip" data-filter="mixture" type="button">混合物</button>
+            </div>
+
+            <section id="cardGrid" class="card-grid" aria-label="物質清單"></section>
+        </main>
+
+        <!-- 微觀探索視角 -->
+        <main id="detailView" class="view">
+            <div class="detail-header">
+                <button id="btnBack" class="control-btn back-btn" type="button">← 返回陳列室</button>
+
+                <div class="detail-title-group">
+                    <h2 id="detailName">銅</h2>
+                    <span id="detailFormula" class="formula-pill">Cu</span>
+                    <span id="detailCategory" class="cat-pill">元素（金屬）</span>
+                </div>
+
+                <div class="detail-controls">
+                    <button id="btnReplay" class="control-btn" type="button">重播放大動畫</button>
+                    <button id="btnToggleSymbols" class="control-btn active" type="button">符號：顯示</button>
+                    <button id="btnToggleMotion" class="control-btn active" type="button">動態：進行中</button>
+                </div>
+            </div>
+
+            <div class="detail-layout">
+                <!-- 左側／上方：顯微鏡畫布與放大轉場 -->
+                <div class="stage-card">
+                    <div class="stage-wrapper" id="stageWrapper">
+                        <canvas id="microCanvas"></canvas>
+
+                        <!-- 實物圖放大轉場層 -->
+                        <div id="zoomOverlay" class="zoom-overlay">
+                            <img id="zoomPhoto" src="" alt="" />
+                            <div class="reticle"></div>
+                        </div>
+
+                        <!-- 放大倍率與提示角標 -->
+                        <div class="hud-top-left">
+                            <span id="magBadge" class="mag-badge">10,000,000× 微觀視角</span>
+                        </div>
+                        <div id="rotateHint" class="hud-bottom-right hidden">
+                            手指拖曳可 360° 旋轉立體結構
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側／下方：教學資訊與圖例 -->
+                <aside class="info-panel">
+                    <div class="macro-mini-card">
+                        <img id="infoMacroImg" src="" alt="" />
+                        <div>
+                            <div class="info-label">宏觀外觀</div>
+                            <p id="infoMacroDesc"></p>
+                        </div>
+                    </div>
+
+                    <div class="info-block">
+                        <div class="info-label">微觀粒子結構與排列</div>
+                        <p id="infoMicroDesc"></p>
+                    </div>
+
+                    <div class="info-block">
+                        <div class="info-label">中三課堂重點</div>
+                        <ul id="infoKeyPoints" class="key-points"></ul>
+                    </div>
+
+                    <div class="info-block">
+                        <div class="info-label">粒子圖例</div>
+                        <div id="legendList" class="legend-list"></div>
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+        <!-- 課堂小挑戰（考考你） -->
+        <main id="quizView" class="view">
+            <div class="quiz-header">
+                <div>
+                    <h2>考考你：這是哪一種物質？</h2>
+                    <p class="subtitle">觀察微觀粒子的種類、比例與排列方式，選出正確答案</p>
+                </div>
+                <div class="quiz-stats">
+                    <span class="score-pill">答對：<strong id="quizScore">0</strong> / <span id="quizTotal">0</span></span>
+                    <button id="btnQuizSymbolToggle" class="control-btn" type="button">提示符號：隱藏</button>
+                    <button id="btnNextQuestion" class="control-btn primary-btn" type="button">下一題 →</button>
+                </div>
+            </div>
+
+            <div class="quiz-layout">
+                <div class="stage-card">
+                    <div class="stage-wrapper" id="quizStageWrapper">
+                        <canvas id="quizCanvas"></canvas>
+                        <div class="hud-top-left">
+                            <span class="mag-badge">微觀粒子樣本</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quiz-panel">
+                    <div id="quizHintBox" class="info-block">
+                        <div class="info-label">觀察線索</div>
+                        <p id="quizHintText"></p>
+                    </div>
+
+                    <div id="quizOptions" class="quiz-options"></div>
+
+                    <div id="quizFeedback" class="quiz-feedback hidden"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
